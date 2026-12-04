@@ -1,0 +1,8 @@
+# Dataset (pesa 146 MB, supera el limite de GitHub)
+*.csv
+
+# Archivos temporales
+~$*
+*.tmp
+.ipynb_checkpoints/
+__pycache__/
