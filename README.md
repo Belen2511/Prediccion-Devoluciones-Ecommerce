@@ -7,6 +7,8 @@ Clasificación binaria con Python y scikit-learn para estimar el **riesgo de que
 
 [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Belen2511/Prediccion-Devoluciones-Ecommerce/blob/main/Vogeli_Romina_Entregable_Final.ipynb)
 
+📄 [Versión PDF del notebook](Vogeli_Romina_Entregable_Final.pdf)
+
 ## Problema de negocio
 
 Cada devolución le cuesta al marketplace logística inversa, reembolso y pérdida de margen, y hoy se descubre recién cuando ocurre. La pregunta del proyecto es:
@@ -89,6 +91,7 @@ Requisitos: Python 3, pandas, scikit-learn, matplotlib y seaborn. La ejecución 
 | Archivo | Contenido |
 |---|---|
 | `Vogeli_Romina_Entregable_Final.ipynb` | Notebook completo: EDA, preprocesamiento, modelado y conclusiones |
+| `Vogeli_Romina_Entregable_Final.pdf` | El notebook ejecutado, en PDF (con todas las salidas y gráficos) |
 | `agregar_columnas_dataset.py` | Script que genera el dataset modificado a partir del original |
 | `imagenes/` | Gráficos principales usados en este README |
 
