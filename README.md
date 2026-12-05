@@ -5,6 +5,8 @@ Clasificación binaria con Python y scikit-learn para estimar el **riesgo de que
 
 **Autora:** Romina Belén Vögeli
 
+[![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Belen2511/Prediccion-Devoluciones-Ecommerce/blob/main/Vogeli_Romina_Entregable_Final.ipynb)
+
 ## Problema de negocio
 
 Cada devolución le cuesta al marketplace logística inversa, reembolso y pérdida de margen, y hoy se descubre recién cuando ocurre. La pregunta del proyecto es:
@@ -25,11 +27,14 @@ Hipótesis de trabajo:
 
 ## Proceso
 
-1. **Limpieza y EDA:** control de nulos, duplicados, tipos y consistencia de precios; análisis de la tasa de devolución por días de envío, rating, ciudad, descuento y vendedor.
-2. **Feature engineering:** mes y día de la semana de compra, y dos variables que capturan los saltos no lineales que mostró el EDA: `envio_6_dias` y `rating_bajo` (rating < 3).
-3. **Selección de variables:** se descartaron las que generan fuga de información (`delivery_status`), los identificadores y las redundantes (`final_price`).
-4. **Preprocesamiento:** pipeline con `SimpleImputer`, `StandardScaler` y `OneHotEncoder`, ajustado solo con los datos de entrenamiento.
-5. **Modelado:** línea base (`DummyClassifier`), Regresión Logística y Random Forest optimizado con `GridSearchCV`, con `class_weight="balanced"`. Partición estratificada en entrenamiento, validación (para elegir el umbral) y prueba (usada una sola vez).
+El notebook está organizado en seis secciones:
+
+1. **Introducción:** contexto de negocio, objetivo, pregunta analítica, hipótesis y carga de los datos.
+2. **Análisis exploratorio (EDA):** control de nulos, duplicados, tipos y consistencia; estadística descriptiva, distribuciones y outliers (criterio de Tukey); tasa de devolución por días de envío, rating, ciudad, descuento y vendedor; **pruebas chi-cuadrado** de las hipótesis con tamaño del efecto (V de Cramér).
+3. **Preparación de datos:** feature engineering (`envio_6_dias`, `rating_bajo`, mes y día de compra); selección de variables (sin fuga, identificadores ni redundancias), verificada con información mutua (`SelectKBest`); pipeline con `SimpleImputer`, `StandardScaler` y `OneHotEncoder` ajustado solo con entrenamiento; partición estratificada en entrenamiento, validación y prueba.
+4. **Modelado:** línea base (`DummyClassifier`), Regresión Logística y Random Forest optimizado con `GridSearchCV`, con `class_weight="balanced"` y umbral elegido en validación.
+5. **Métricas y evaluación:** Precision, Recall, F1, AUC-ROC y AUC-PR en el conjunto de prueba (usado una sola vez), matrices de confusión, curvas e importancia de variables.
+6. **Conclusiones y recomendaciones.**
 
 ## Hallazgos principales
 
@@ -38,7 +43,7 @@ Hipótesis de trabajo:
 - **Los envíos de 6 días se devuelven el doble:** 20,7 % frente a ~10,6 % con 1 a 5 días. No hay un aumento gradual, sino un salto.
 - **Los productos con rating menor a 3,0 se devuelven el 31,3 %**, frente al 11,0 % del resto. Cuando las dos condiciones se combinan, la tasa llega a ~41 %.
 - **La ciudad influye a través de la logística:** los envíos de 6 días existen solo en Bangalore, Chennai e Hyderabad.
-- **H1 y H3 no se sostienen:** ni el descuento ni la calificación del vendedor cambian la tasa de devolución. **H2 se sostiene solo en parte:** el efecto aparece únicamente con 6 días de envío.
+- **H1 y H3 no se sostienen:** ni el descuento ni la calificación del vendedor cambian la tasa de devolución (chi-cuadrado, p = 0.37 y p = 0.15). **H2 se sostiene solo en parte:** el efecto aparece únicamente con 6 días de envío (entre 1 y 5 días no hay diferencia, p = 0.52).
 
 ![Tasa de devolución según el rating del producto](imagenes/devolucion_por_rating.png)
 
